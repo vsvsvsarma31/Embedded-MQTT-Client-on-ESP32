@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": {
+    "name": "Embedded MQTT Client",
+    "email": "embedded@example.com"
+  },
+  "editor": {
+    "simulation": true
+  },
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -80,
+      "left": 220,
+      "attrs": { "temperature": "25.5", "humidity": "60.0" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 80,
+      "left": 220,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 80,
+      "left": 310,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 160,
+      "left": 220,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 160,
+      "left": 310,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "esp:GND.1",  "dht1:GND",  "black",  [] ],
+    [ "esp:3V3",    "dht1:VCC",  "red",    [] ],
+    [ "esp:D4",     "dht1:SDA",  "yellow", [] ],
+
+    [ "esp:D2",     "led1:A",    "green",  [] ],
+    [ "led1:K",     "r1:1",      "green",  [] ],
+    [ "r1:2",       "esp:GND.2", "black",  [] ],
+
+    [ "esp:3V3",    "r2:1",      "red",    [] ],
+    [ "r2:2",       "btn1:1.l",  "orange", [] ],
+    [ "btn1:2.l",   "esp:D15",   "orange", [] ],
+    [ "btn1:2.l",   "esp:GND.3", "black",  [] ]
+  ],
+  "dependencies": {}
+}
